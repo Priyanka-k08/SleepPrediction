@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Sleep History</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date & Time</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Weight</th>
+            <th>BMI</th>
+            <th>Caffeine</th>
+            <th>Alcohol</th>
+            <th>Meal</th>
+            <th>Exercise</th>
+            <th>Stress</th>
+            <th>Screen Time</th>
+            <th>Schedule</th>
+            <th>Duration</th>
+            <th>Predicted Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in history %}
+        <tr>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}</td>
+            <td>{{ row[8] }}</td>
+            <td>{{ row[9] }}</td>
+            <td>{{ row[10] }}</td>
+            <td>{{ row[11] }}</td>
+            <td>{{ row[12] }}</td>
+            <td>{{ row[13] }}</td>
+            <td>{{ row[14] }}</td>
+            <td>{{ row[15]|round(2) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+<h3>Visualization of Your Sleep Quality</h3>
+<img src="{{ url_for('visualize') }}" alt="Sleep Quality Chart" class="img-fluid rounded shadow" />
+
+{% endblock %}  

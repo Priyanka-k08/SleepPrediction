@@ -1,0 +1,16 @@
+{% extends "base.html" %} 
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="card shadow-lg p-4 mx-auto text-center" style="max-width: 600px;">
+  <h2 class="text-success">Prediction Result</h2>
+  <p class="lead">Your predicted sleep quality score is:</p>
+  <h1 class="display-4 fw-bold text-primary">{{ prediction }}</h1>
+
+  <!-- Recommendation section -->
+  <hr>
+  <h4 class="text-warning">Recommendation</h4>
+  <p class="lead">{{ recommendation }}</p>
+
+  <a href="{{ url_for('history') }}" class="btn btn-outline-dark mt-3">View History</a>
+</div>
+{% endblock %}
